@@ -42,7 +42,7 @@ function ProfileCard() {
           <p>Backend engineer for workflow-heavy products, integrations, and data systems that need to hold up under real use.</p>
         </div>
         <dl className="profile-facts">
-          <div><dt>Focus</dt><dd>Laravel · Java · APIs · system design</dd></div>
+          <div><dt>Focus</dt><dd>Java · Spring Boot · PHP/Laravel · APIs</dd></div>
           <div><dt>Location</dt><dd>Bengaluru, India</dd></div>
           <div><dt>Mode</dt><dd>Available for backend roles</dd></div>
         </dl>
@@ -57,10 +57,11 @@ export default function AboutSection() {
       <div className="site-container split-layout">
         <Reveal className="section-copy">
           <EngineerIdentity />
-          <h2 id="aboutTitle">Laravel-first. Java-forward. Grounded in production reality.</h2>
+          <h2 id="aboutTitle">Java-first. PHP-capable. Grounded in production reality.</h2>
           <p>
-            I am Suman K S, a Bengaluru-based backend engineer building reliable APIs,
-            intentional data flows, and operationally sane systems for real products.
+            I am Suman K S, a Bengaluru-based backend engineer focused on Java and Spring Boot,
+            with production depth in PHP and Laravel. I build reliable APIs, intentional data flows,
+            and operationally sane systems for real products.
           </p>
           <p>
             My work sits at the point where business rules, payments, permissions, and

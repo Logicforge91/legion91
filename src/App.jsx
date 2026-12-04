@@ -3,6 +3,7 @@ import TechMarquee from './components/shared/TechMarquee';
 import Footer from './components/layout/Footer';
 import Header from './components/layout/Header';
 import ScrollTopButton from './components/layout/ScrollTopButton';
+import CommandPalette from './components/overlays/CommandPalette';
 import { useCommandPalette } from './hooks/useCommandPalette';
 import { usePageState } from './hooks/usePageState';
 import HeroSection from './sections/HeroSection';
@@ -15,7 +16,6 @@ const JourneySection = lazy(() => import('./sections/JourneySection'));
 const ProjectsSection = lazy(() => import('./sections/ProjectsSection'));
 const SkillsSection = lazy(() => import('./sections/SkillsSection'));
 const TestimonialsSection = lazy(() => import('./sections/TestimonialsSection'));
-const CommandPalette = lazy(() => import('./components/overlays/CommandPalette'));
 
 const deferredSections = new Map();
 let deferredSectionObserver;
@@ -134,9 +134,7 @@ export default function App() {
         <ScrollTopButton visible={showScrollTop} />
       </div>
       {commandPaletteOpen && (
-        <Suspense fallback={null}>
-          <CommandPalette open onClose={closeCommandPalette} />
-        </Suspense>
+        <CommandPalette open onClose={closeCommandPalette} />
       )}
     </div>
   );

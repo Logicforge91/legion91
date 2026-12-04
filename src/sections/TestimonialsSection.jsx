@@ -15,30 +15,30 @@ const caseStudies = featuredSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter(Boolean);
 
-const outcomes = {
+const engineeringLenses = {
   'care-access-platform': {
-    focus: 'Privacy-aware access and fast record retrieval',
-    outcome: 'Patient, appointment, and staff workflows organized around clear role boundaries.',
+    focus: 'Privacy-aware access and fast retrieval',
+    practice: 'Keep patient, appointment, and staff workflows organized around clear role boundaries.',
   },
   'fintech-ledger-workflow': {
-    focus: 'Traceable transaction states and reconciliation',
-    outcome: 'Payment events, ledger-facing state, and operator visibility treated as one workflow.',
+    focus: 'Traceable states and reconciliation',
+    practice: 'Treat payment events, ledger state, and operator visibility as one accountable workflow.',
   },
   'java-workflow-orchestrator': {
-    focus: 'Explicit business transitions and audit history',
-    outcome: 'Approvals, assignments, deadlines, and notifications modeled as controlled domain behavior.',
+    focus: 'Explicit transitions and audit history',
+    practice: 'Model approvals, assignments, deadlines, and notifications as controlled domain behavior.',
   },
   'school-admissions-workflow': {
-    focus: 'Visible application status and review handoffs',
-    outcome: 'Application review, document checks, decisions, and enrollment organized in one workflow.',
+    focus: 'Visible status and review handoffs',
+    practice: 'Organize application review, document checks, decisions, and enrollment in one workflow.',
   },
   'payment-provider-integrations': {
-    focus: 'Safe callback handling and reconciliation',
-    outcome: 'Provider events, retries, and transaction state handled through explicit integration boundaries.',
+    focus: 'Safe callbacks and reconciliation',
+    practice: 'Handle provider events, retries, and transaction state through explicit boundaries.',
   },
   'rest-api-audit': {
-    focus: 'Consistent contracts and operational visibility',
-    outcome: 'Endpoint conventions, validation, authorization, errors, pagination, and observability reviewed together.',
+    focus: 'Consistent contracts and visibility',
+    practice: 'Review conventions, validation, authorization, errors, pagination, and observability together.',
   },
 };
 
@@ -47,15 +47,15 @@ export default function TestimonialsSection() {
     <section id="impact" className="testimonials-section work-style-section" aria-labelledby="workStyleTitle">
       <div className="site-container">
         <SectionHeading
-          eyebrow="Selected Impact"
+          eyebrow="Engineering lens"
           id="workStyleTitle"
-          title="Engineering decisions shaped around real workflows."
+          title="Turning backend complexity into dependable product behavior."
         >
-          Draft case study examples based on the project areas listed in this portfolio. Replace the marked role, stack, and result fields with verified details.
+          A few patterns guide how I approach workflow-heavy products—grounded in the domains and systems explored throughout this portfolio.
         </SectionHeading>
         <div className="testimonial-rail work-style-grid">
           {caseStudies.map((project, index) => {
-            const outcome = outcomes[project.slug];
+            const lens = engineeringLenses[project.slug];
 
             return (
               <Reveal key={project.slug}>
@@ -68,16 +68,10 @@ export default function TestimonialsSection() {
                     <h3>{project.title}</h3>
                     <p>{project.text}</p>
                   </div>
-                  <div className="impact-card__outcome">
-                    <span>Engineering focus</span>
-                    <strong>{outcome.focus}</strong>
-                    <p>{outcome.outcome}</p>
-                  </div>
-                  <div className="impact-card__draft" aria-label="Draft details to complete">
-                    <span>Draft details · replace before publishing</span>
-                    <p><b>Role</b> Add your contribution</p>
-                    <p><b>Stack</b> Add technologies used</p>
-                    <p><b>Result</b> Add a verified outcome</p>
+                  <div className="impact-card__lens">
+                    <span>What I optimize for</span>
+                    <strong>{lens.focus}</strong>
+                    <p>{lens.practice}</p>
                   </div>
                 </Spotlight>
               </Reveal>

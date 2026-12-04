@@ -8,14 +8,14 @@ const technologyGroups = [
     name: 'Languages',
     summary: 'Primary languages used across application and data layers',
     icon: 'bi-braces',
-    technologies: ['PHP 8.x', 'Java 17', 'JavaScript', 'SQL'],
+    technologies: ['Java 17', 'PHP 8.x', 'JavaScript', 'SQL'],
   },
   {
     number: '02',
     name: 'Frameworks',
     summary: 'Backend frameworks and application foundations',
     icon: 'bi-boxes',
-    technologies: ['Laravel', 'Lumen', 'Core PHP', 'Spring Boot', 'Spring MVC', 'Spring Security'],
+    technologies: ['Spring Boot', 'Spring MVC', 'Spring Security', 'Laravel', 'Lumen', 'Core PHP'],
   },
   {
     number: '03',

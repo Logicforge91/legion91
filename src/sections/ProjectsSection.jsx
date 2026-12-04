@@ -6,12 +6,15 @@ import ProjectFilterBar from '../components/projects/ProjectFilterBar';
 import ProjectGrid from '../components/projects/ProjectGrid';
 import '../styles/sections/ProjectsSection.css';
 
-const projectNumbers = new Map(projects.map((project, index) => [project.slug, index + 1]));
+const orderedProjects = [...projects].sort((a, b) => (
+  Number(b.filters.includes('java')) - Number(a.filters.includes('java'))
+));
+const projectNumbers = new Map(orderedProjects.map((project, index) => [project.slug, index + 1]));
 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('all');
 
-  const visibleProjects = projects.filter((project) => (
+  const visibleProjects = orderedProjects.filter((project) => (
     activeFilter === 'all' || project.filters.includes(activeFilter)
   ));
 
@@ -28,7 +31,7 @@ export default function ProjectsSection() {
         <SectionHeading
           eyebrow="Featured Systems"
           id="projectsTitle"
-          title="Product domains and Java systems. One production mindset."
+          title="Java services first. PHP product domains with the same production mindset."
         >
           Explore how permissions, money, operations, content, orders, and user flows get built for production realities.
         </SectionHeading>

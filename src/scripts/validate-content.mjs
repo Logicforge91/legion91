@@ -1,6 +1,6 @@
 import { access, readFile, readdir } from 'node:fs/promises';
-import { projects, proof, skills } from '../src/data/portfolio.js';
-import { projectFilters } from '../src/config/projectFilters.js';
+import { projects, proof, skills } from '../data/portfolio.js';
+import { projectFilters } from '../config/projectFilters.js';
 
 async function collectSourceFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -59,13 +59,13 @@ for (const [index, item] of proof.entries()) {
 }
 
 await Promise.all([
-  access(new URL('../public/assets/resume.pdf', import.meta.url)),
-  access(new URL('../public/og-image.png', import.meta.url)),
-  access(new URL('../public/favicon-sk.svg', import.meta.url)),
-  access(new URL('../public/icons/apple-touch-icon.png', import.meta.url)),
+  access(new URL('../../public/assets/resume.pdf', import.meta.url)),
+  access(new URL('../../public/og-image.png', import.meta.url)),
+  access(new URL('../../public/favicon-sk.svg', import.meta.url)),
+  access(new URL('../../public/icons/apple-touch-icon.png', import.meta.url)),
 ]);
 
-const webManifest = JSON.parse(await readFile(new URL('../public/site.webmanifest', import.meta.url), 'utf8'));
+const webManifest = JSON.parse(await readFile(new URL('../../public/site.webmanifest', import.meta.url), 'utf8'));
 if (webManifest.id !== '/' || webManifest.scope !== '/' || webManifest.start_url !== '/') {
   throw new Error('Web app manifest identity, scope, and start URL must stay rooted at the site origin.');
 }
@@ -73,7 +73,7 @@ if (!Array.isArray(webManifest.icons) || !webManifest.icons.length) {
   throw new Error('Web app manifest must declare at least one icon.');
 }
 
-const publicDirectory = new URL('../public/', import.meta.url);
+const publicDirectory = new URL('../../public/', import.meta.url);
 for (const icon of webManifest.icons) {
   if (!icon.src?.startsWith('/') || icon.src.includes('..') || !icon.type || !icon.sizes) {
     throw new Error(`Invalid web app icon declaration: ${JSON.stringify(icon)}`);
@@ -90,16 +90,16 @@ for (const icon of webManifest.icons) {
   }
 }
 
-const socialImage = await readFile(new URL('../public/og-image.png', import.meta.url));
+const socialImage = await readFile(new URL('../../public/og-image.png', import.meta.url));
 const width = socialImage.readUInt32BE(16);
 const height = socialImage.readUInt32BE(20);
 if (width !== 1200 || height !== 630) {
   throw new Error(`Social preview must be 1200x630; received ${width}x${height}.`);
 }
 
-const sourceFiles = await collectSourceFiles(new URL('../src/', import.meta.url));
+const sourceFiles = await collectSourceFiles(new URL('../', import.meta.url));
 const sourceText = (await Promise.all(sourceFiles.map((file) => readFile(file, 'utf8')))).join('\n');
-const iconCss = await readFile(new URL('../src/styles/icons.css', import.meta.url), 'utf8');
+const iconCss = await readFile(new URL('../styles/icons.css', import.meta.url), 'utf8');
 const usedIcons = new Set(sourceText.match(/\bbi-[a-z0-9-]+\b/g) ?? []);
 const configuredIcons = new Set(iconCss.match(/(?<=\.)bi-[a-z0-9-]+(?=::before)/g) ?? []);
 const missingIcons = [...usedIcons].filter((icon) => !configuredIcons.has(icon)).sort();

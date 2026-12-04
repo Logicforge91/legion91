@@ -8,7 +8,7 @@ export default function JourneySection() {
   return (
     <section id="journey" className="journey-section" aria-labelledby="journeyTitle">
       <div className="site-container">
-        <SectionHeading eyebrow="Career archive" id="journeyTitle" title="From shipping PHP features to shaping Java services.">
+        <SectionHeading eyebrow="Career archive" id="journeyTitle" title="From PHP delivery to Java/Spring Boot ownership.">
           Each chapter added a new layer of ownership, from shipping features to making the whole product more dependable.
         </SectionHeading>
 

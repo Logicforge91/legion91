@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 const shareData = {
   title: 'Suman K S — Backend Engineer',
-  text: 'Backend developer portfolio focused on Laravel, Java, APIs, integrations, and reliable systems.',
+  text: 'Backend developer portfolio focused on Java, Spring Boot, PHP, Laravel, APIs, integrations, and reliable systems.',
   url: 'https://legion91.netlify.app/',
 };
 

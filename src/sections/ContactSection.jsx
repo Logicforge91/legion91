@@ -36,8 +36,8 @@ export default function ContactSection() {
               <span className="status-pill"><span />Open to work</span>
               <span className="availability-card__code">BENGALURU / IN</span>
             </div>
-            <p>Best fit: backend-heavy products, Laravel platforms, API and integration work, and Java teams that value production-minded ownership.</p>
-            <div className="availability-card__focus"><span>Focus</span><strong>Backend engineering · APIs · integrations</strong></div>
+            <p>Best fit: Java and Spring Boot teams, backend-heavy products, API and integration work, and PHP/Laravel platforms that value production-minded ownership.</p>
+            <div className="availability-card__focus"><span>Focus</span><strong>Java · Spring Boot · APIs · integrations</strong></div>
           </Spotlight>
         </Reveal>
 
