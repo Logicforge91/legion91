@@ -8,6 +8,8 @@ node_modules/
 
 # Build and tool caches
 .vite/
+dist/
+build/
 coverage/
 
 # Playwright and test artifacts
