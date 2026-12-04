@@ -33,7 +33,7 @@ export default function Footer() {
           <a href="#about">The Engineer</a>
           <a href="#journey">Career archive</a>
           <a href="#skills">Toolkit</a>
-          <a href="#projects">Systems</a>
+          <a href="#projects">Selected systems</a>
         </nav>
 
         <div className="footer-nav">

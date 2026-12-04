@@ -25,7 +25,7 @@ export const journey = [
   },
   {
     "period": "2025-26",
-    "title": "Carrying production discipline into Java",
-    "text": "Extending the same backend principles into Java, Spring Boot, Redis, Docker, and service-oriented design while keeping Laravel delivery sharp and practical."
+    "title": "Made Java the primary backend focus",
+    "text": "Applying the same production discipline to Java, Spring Boot, Redis, Docker, and service-oriented design, with PHP and Laravel as a secondary production strength."
   }
 ];

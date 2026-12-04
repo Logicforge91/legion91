@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 
 export function useCommandPalette() {
   const [open, setOpen] = useState(false);
   const openCommandPalette = useCallback(() => setOpen(true), []);
   const closeCommandPalette = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const handleShortcut = (event) => {
       if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return;
 

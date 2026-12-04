@@ -131,6 +131,7 @@ describe('contact function request handling', () => {
   });
 
   it('returns a gateway error when the mail provider rejects the message', async () => {
+    setMailEnvironment();
     globalThis.fetch = async () => ({ ok: false, status: 422, text: async () => 'rejected' });
     console.error = () => {};
     const response = await request(validPayload);
@@ -139,6 +140,7 @@ describe('contact function request handling', () => {
   });
 
   it('returns a timeout response when the mail request fails', async () => {
+    setMailEnvironment();
     globalThis.fetch = async () => {
       const error = new Error('request aborted');
       error.name = 'AbortError';

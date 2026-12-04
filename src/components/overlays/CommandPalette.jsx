@@ -4,7 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 const commands = [
   { label: 'Meet the engineer', hint: 'About', group: 'Explore', detail: 'Read the engineering profile and working principles.', icon: 'bi-person', href: '#about', keywords: 'profile about experience identity' },
   { label: 'Browse career archive', hint: 'Experience', group: 'Explore', detail: 'Read the career milestones in chronological order.', icon: 'bi-signpost-split', href: '#journey', keywords: 'work companies career timeline journey' },
-  { label: 'Explore the engineering toolkit', hint: 'Skills', group: 'Explore', detail: 'Browse languages, frameworks, data, and delivery tools.', icon: 'bi-layers', href: '#skills', keywords: 'skills stack toolkit laravel java php' },
+  { label: 'Explore the engineering toolkit', hint: 'Skills', group: 'Explore', detail: 'Browse languages, frameworks, data, and delivery tools.', icon: 'bi-layers', href: '#skills', keywords: 'skills stack toolkit java spring boot php laravel' },
   { label: 'Review integrations', hint: 'Architecture', group: 'Explore', detail: 'See how APIs and external services fit together.', icon: 'bi-diagram-3', href: '#integrations', keywords: 'api payments queue webhook external' },
   { label: 'Browse featured systems', hint: 'Projects', group: 'Explore', detail: 'Open project case studies and backend systems.', icon: 'bi-grid-1x2', href: '#projects', keywords: 'projects work systems portfolio' },
   { label: 'Explore selected impact', hint: 'Case studies', group: 'Explore', detail: 'See selected healthcare, fintech, and Java workflow case studies.', icon: 'bi-activity', href: '#impact', keywords: 'impact case studies outcomes healthcare fintech workflow' },

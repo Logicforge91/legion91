@@ -6,25 +6,25 @@ import '../styles/sections/HeroSection.css';
 const portfolioFacts = [
   { value: String(projects.length).padStart(2, '0'), label: 'Systems explored', detail: 'Across real product domains' },
   { value: String(journey.length).padStart(2, '0'), label: 'Career chapters', detail: 'From shipping to ownership' },
-  { value: 'PHP → Java', label: 'Backend focus', detail: 'Laravel-first · Spring-forward' },
+  { value: 'Java → PHP', label: 'Backend focus', detail: 'Spring Boot-first · Laravel-ready' },
 ];
 
 export default function HeroSection() {
   return (
     <section id="hero" className="hero-section hero-studio-section" aria-labelledby="heroTitle">
       <div className="site-container hero-statusbar">
-        <span><i />Available for selected backend roles</span>
-        <span>Independent portfolio / {new Date().getFullYear()}</span>
+        <span><i />Open to backend roles</span>
+        <span>Java + PHP / APIs + integrations</span>
         <span>Bengaluru, India</span>
       </div>
 
       <div className="site-container hero-studio-grid">
         <Reveal className="hero-copy hero-studio-copy">
-          <p className="eyebrow"><span />Suman K S / Backend Engineer</p>
+          <p className="eyebrow"><span />Suman K S / Java Backend Engineer</p>
           <h1 id="heroTitle">Systems that feel <span className="hero-title-accent">effortless.</span></h1>
-          <p className="hero-lede">I turn complex business rules into calm, dependable backend experiences: clear APIs, intentional data, resilient integrations, and workflows that stay understandable as products grow.</p>
+          <p className="hero-lede">I build Java and Spring Boot services for complex business rules—clear APIs, intentional data, resilient integrations, and workflows that stay understandable as products grow. I also bring production depth in PHP and Laravel.</p>
           <div className="hero-actions">
-            <a href="#projects" className="btn btn-primary">Explore the systems <i className="bi bi-arrow-down-right" aria-hidden="true" /></a>
+            <a href="#projects" className="btn btn-primary">View selected systems <i className="bi bi-arrow-down-right" aria-hidden="true" /></a>
             <a href="#contact" className="btn btn-ghost">Start a conversation</a>
           </div>
           <div className="hero-footer-row">

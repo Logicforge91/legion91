@@ -1,8 +1,13 @@
 export const skills = [
   {
+    icon: 'bi-cloud-check',
+    title: 'Build Java services with clear boundaries',
+    description: 'Spring Boot controllers, DTOs, validation, service layers, persistence, and clean boundaries that keep business rules explicit.',
+  },
+  {
     icon: 'bi-hdd-network',
-    title: 'Shape the application boundary',
-    description: 'Laravel services, middleware, validation, authentication, permissions, queues, and API contracts that keep business rules explicit.',
+    title: 'Shape the PHP application boundary',
+    description: 'PHP and Laravel services, middleware, validation, authentication, permissions, queues, and API contracts that keep business rules explicit.',
   },
   {
     icon: 'bi-database-check',

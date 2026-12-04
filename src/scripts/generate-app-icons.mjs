@@ -2,8 +2,8 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-const iconDirectory = new URL('../public/icons/', import.meta.url);
-const sourceIcon = await readFile(new URL('../public/favicon-sk.svg', import.meta.url), 'utf8');
+const iconDirectory = new URL('../../public/icons/', import.meta.url);
+const sourceIcon = await readFile(new URL('../../public/favicon-sk.svg', import.meta.url), 'utf8');
 const iconData = `data:image/svg+xml;base64,${Buffer.from(sourceIcon).toString('base64')}`;
 const iconSizes = [
   { size: 180, name: 'apple-touch-icon.png' },

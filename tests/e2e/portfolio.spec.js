@@ -15,17 +15,17 @@ test('renders the primary portfolio content without horizontal overflow', async 
 
 test('keeps section grids aligned to the active viewport', async ({ page }) => {
   await page.goto('/');
-  const selectors = [
-    '.systems-grid',
-    '.skills-section .toolkit-board',
-    '.achievements-section .proof-grid',
-    '.testimonial-rail',
-    '.integration-topology-grid',
+  const sections = [
+    ['#projects', '.systems-grid'],
+    ['#skills', '.skills-section .toolkit-board'],
+    ['#achievements', '.achievements-section .proof-grid'],
+    ['#impact', '.testimonial-rail'],
+    ['#integrations', '.integration-topology-grid'],
   ];
-  for (const selector of selectors) {
-    const element = page.locator(selector);
+  for (const [sectionSelector, contentSelector] of sections) {
+    const element = page.locator(sectionSelector);
     await element.scrollIntoViewIfNeeded();
-    await element.waitFor();
+    await expect(page.locator(contentSelector)).toBeVisible();
   }
   const columns = await page.evaluate(() => Object.fromEntries([
     ['projects', '.systems-grid'],
@@ -51,7 +51,7 @@ test('filters systems and announces the result count', async ({ page }) => {
   const javaFilter = page.getByRole('button', { name: 'Java Tech', exact: true });
   await javaFilter.click();
   await expect(javaFilter).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.project-card')).toHaveCount(2);
+  await expect(page.locator('.project-reveal:not(.is-loop-clone) .project-card')).toHaveCount(2);
   await expect(page.locator('#projectFilterStatus')).toContainText('Showing 2 Java systems');
 });
 
@@ -94,7 +94,7 @@ test('mobile navigation announces its expanded state and closes after navigation
 
 test('command palette closes on Escape and returns to the page', async ({ page }) => {
   await page.goto('/');
-  await page.keyboard.press('Control+k');
+  await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true, cancelable: true })));
   const dialog = page.getByRole('dialog', { name: 'Portfolio commands' });
   await expect(dialog).toBeVisible();
   await expect(page.getByRole('textbox', { name: 'Search commands' })).toBeFocused();
